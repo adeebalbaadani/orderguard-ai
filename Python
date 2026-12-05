@@ -1,0 +1,6 @@
+FROM python:3.12-slim
+WORKDIR /app
+COPY orderguard ./orderguard
+ENV PYTHONUNBUFFERED=1
+# Set ORDERGUARD_SECRET (and optionally OPENAI_API_KEY) at runtime.
+CMD ["python", "-m", "orderguard", "run", "--out", "/out"]
